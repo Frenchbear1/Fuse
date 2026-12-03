@@ -1,5 +1,5 @@
-const V = 'fuse-mx76lvf3';
-const PRECACHE = ["./","index.html","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","assets/bricolage-grotesque-vietnamese-wght-normal-BUzh504Q.woff2","assets/bricolage-grotesque-latin-wght-normal-DLoelf7F.woff2","assets/bricolage-grotesque-latin-ext-wght-normal-CcLUaPy7.woff2","assets/index-CRqb8Lk8.css","assets/index-Z8LzgkZG.js","assets/browser-uTzdDGpH.js","assets/jszip.min-scPS31ww.js","assets/_commonjs-dynamic-modules-TDtrdbi3.js","assets/pdf.min-B03YC7_n.js","assets/es-CXpBWmXE.js","assets/_commonjsHelpers-Cpj98o6Y.js","assets/worker-93Ncz9Rd.js"];
+const V = 'fuse-mx7x0p4r';
+const PRECACHE = ["./","index.html","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","assets/bricolage-grotesque-vietnamese-wght-normal-BUzh504Q.woff2","assets/bricolage-grotesque-latin-ext-wght-normal-CcLUaPy7.woff2","assets/bricolage-grotesque-latin-wght-normal-DLoelf7F.woff2","assets/index-B9xiNwbJ.css","assets/index-D2BZRWPq.js","assets/browser-uTzdDGpH.js","assets/jszip.min-scPS31ww.js","assets/_commonjs-dynamic-modules-TDtrdbi3.js","assets/pdf.min-B03YC7_n.js","assets/es-CXpBWmXE.js","assets/_commonjsHelpers-Cpj98o6Y.js","assets/worker-Pml7ARPi.js"];
 const LAZY = ["assets/pdf.worker.min-rsCePomN.mjs","assets/xlsx-DmfUrazE.js","assets/mammoth.browser-DNs1j4n2.js","assets/pdf.worker.min-7WEkucD6.js"]; // big optional chunks: cached on install in the background
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {

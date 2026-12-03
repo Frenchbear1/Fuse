@@ -20,8 +20,15 @@ self.onmessage = (ev) => {
   }
 };
 
+const toBlobParts = (parts) => parts.map((p) => (p instanceof Uint8Array || p instanceof Blob ? p : p.src.slice(p.start, p.end)));
+
 function merge({ id, items, opts }) {
-  const m = new Merger({ title: opts.title, author: opts.author });
+  const m = new Merger({
+    title: opts.title,
+    author: opts.author,
+    copyMax: opts.copyMax,
+    blobify: (parts) => new Blob(toBlobParts(parts)),
+  });
   let last = 0;
   const repaired = [];
   const tell = (i) => {
@@ -68,8 +75,9 @@ function merge({ id, items, opts }) {
     if (opts.duplex && (m.pageCount - before) % 2 === 1 && i < items.length - 1) m.addBlank();
     tell(i);
   }
+  self.postMessage({ id, type: 'progress', pages: m.pageCount, item: items.length - 1, phase: 'finish' });
   const res = m.finish();
-  const blob = new Blob(res.parts.map((p) => (p instanceof Uint8Array ? p : p.src.slice(p.start, p.end))), { type: 'application/pdf' });
+  const blob = new Blob(toBlobParts(res.parts), { type: 'application/pdf' });
   self.postMessage({ id, ok: true, blob, pages: res.pages, size: res.size, repaired });
 }
 

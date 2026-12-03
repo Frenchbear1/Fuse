@@ -6,9 +6,13 @@ import { PdfDoc } from './pdfdoc.js';
 const FAN = 128;
 
 export class Out {
-  constructor() {
+  constructor(opts = {}) {
     this.parts = [];
-    this.buf = new Uint8Array(1 << 18);
+    // blobify(parts) -> one opaque part. Lets the browser take ownership of packed bytes
+    // (it pages big Blobs to disk) so JS memory stays flat even for huge outputs.
+    this.blobify = opts.blobify || null;
+    this.pending = 0;
+    this.buf = new Uint8Array(1 << 20);
     this.bl = 0;
     this.pos = 0;
     this.offs = new Float64Array(4096);
@@ -45,10 +49,31 @@ export class Out {
     else this.parts.push({ src, start, end });
     this.pos += end - start;
   }
+  // Copy small payloads inline: thousands of tiny file references make Blobs very slow
+  copy(u8) {
+    if (this.bl + u8.length > this.buf.length) this.flush();
+    if (u8.length > this.buf.length) {
+      this.parts.push(u8);
+      this.pending += u8.length;
+    } else {
+      this.buf.set(u8, this.bl);
+      this.bl += u8.length;
+    }
+    this.pos += u8.length;
+    this.maybeBlobify();
+  }
   flush() {
     if (this.bl) {
       this.parts.push(this.buf.slice(0, this.bl));
+      this.pending += this.bl;
       this.bl = 0;
+    }
+  }
+  maybeBlobify(force) {
+    if (this.blobify && this.parts.length > 1 && (force || this.pending > 48 << 20 || this.parts.length > 4000)) {
+      this.flush();
+      this.parts = [this.blobify(this.parts)];
+      this.pending = 0;
     }
   }
   begin(n) {
@@ -70,7 +95,8 @@ const RND = () => {
 
 export class Merger {
   constructor(opts = {}) {
-    this.o = new Out();
+    this.o = new Out(opts);
+    this.copyMax = opts.copyMax ?? 65536;
     this.opts = opts;
     this.o.str('%PDF-1.7\n%\xE2\xE3\xCF\xD3\n');
     this.pageNums = [];
@@ -179,7 +205,8 @@ export class Merger {
         d.set('/Length', { t: NUM, v: '' + obj.stream.len });
         o.str(ser(d, mapRef));
         o.str('\nstream\n');
-        o.slice(src, obj.stream.start, obj.stream.start + obj.stream.len);
+        if (obj.stream.len <= this.copyMax) o.copy(doc.src.copy(obj.stream.start, obj.stream.start + obj.stream.len));
+        else o.slice(src, obj.stream.start, obj.stream.start + obj.stream.len);
         o.str('\nendstream\nendobj\n');
       } else {
         o.str(ser(v, mapRef));
@@ -292,6 +319,7 @@ export class Merger {
     o.bytes(data);
     o.str(`\nendstream\nendobj\nstartxref\n${xoff}\n%%EOF\n`);
     o.flush();
+    o.maybeBlobify(true);
     return { parts: o.parts, size: o.pos, pages: this.pageNums.length };
   }
 

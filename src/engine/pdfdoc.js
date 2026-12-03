@@ -38,6 +38,21 @@ export class BlockSrc {
     e = Math.min(e, this.size);
     return e > s ? this.read(s, e) : new Uint8Array(0);
   }
+  // Copy a small range using cached blocks (usually zero extra reads)
+  copy(s, e) {
+    e = Math.min(e, this.size);
+    const out = new Uint8Array(Math.max(0, e - s));
+    let p = s;
+    while (p < e) {
+      const b = (p / BLOCK) | 0;
+      const blk = this.block(b);
+      const off = p - b * BLOCK;
+      const n = Math.min(blk.length - off, e - p);
+      out.set(blk.subarray(off, off + n), p - s);
+      p += n;
+    }
+    return out;
+  }
 }
 
 class Entries {

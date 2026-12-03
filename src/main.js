@@ -703,6 +703,7 @@ function progressUI() {
         top.animate([{ transform: 'translateY(2px) scale(.98)' }, { transform: 'none' }], { duration: 220, easing: 'ease-out' });
       }
     },
+    work(on) { pile.classList.toggle('work', on); },
     close() { el.classList.remove('on'); setTimeout(() => el.remove(), 320); },
   };
   $('[data-c]', el).onclick = () => { cancelled = true; kill('merge'); kill('zip'); api.phase('Cancelling'); };
@@ -783,8 +784,9 @@ async function runMerge() {
       let res;
       for (let attempt = 0; attempt < 4; attempt++) {
         try {
-          res = await call('merge', { type: 'merge', items: build(), opts: { bookmarks: S.bookmarks, duplex: S.duplex, title: S.title } }, (m) => {
+          res = await call('merge', { type: 'merge', items: build(), opts: { bookmarks: S.bookmarks, duplex: S.duplex, title: S.title, copyMax: profile.tier === 'lean' ? 16384 : 65536 } }, (m) => {
             ui.count(m.pages);
+            if (m.phase === 'finish') { ui.phase('Finishing', `Indexing ${m.pages.toLocaleString()} pages`); ui.frac(null); ui.work(true); return; }
             if (expected) ui.frac(m.pages / expected); else ui.frac(null);
             ui.line(`${m.pages.toLocaleString()} pages, file ${m.item + 1} of ${list.length}`);
           });
@@ -804,6 +806,7 @@ async function runMerge() {
       pages = res.pages;
       ui.count(pages);
       out = res.blob;
+      ui.work(false);
       if (S.format === 'images') out = await toImages(out, ui);
       else if (S.format === 'text') out = await toText(out, ui);
     }
@@ -812,17 +815,22 @@ async function runMerge() {
     let saved = false;
     if (handle) {
       ui.phase('Saving', fname);
+      ui.work(false);
       const w = await handle.createWritable();
-      const rd = out.stream().getReader();
-      let n = 0;
-      for (;;) {
-        const { value, done } = await rd.read();
-        if (done) break;
-        await w.write(value);
-        n += value.length;
-        ui.frac(n / out.size);
+      // Hand the browser big Blob slices: it copies them natively, far faster than a JS chunk loop
+      const CH = 256 << 20;
+      const ts = performance.now();
+      for (let n = 0; n < out.size; n += CH) {
+        await w.write(out.slice(n, Math.min(out.size, n + CH)));
+        const done = Math.min(out.size, n + CH);
+        const rate = done / Math.max(0.001, (performance.now() - ts) / 1000);
+        ui.frac(done / out.size);
+        ui.line(`${fmtSize(done)} of ${fmtSize(out.size)}, ${fmtSize(rate)}/s${done < out.size ? `, ${Math.ceil((out.size - done) / rate)}s left` : ''}`);
         if (cancelled) { await w.abort(); throw Object.assign(new Error('Cancelled'), { cancelled: true }); }
       }
+      ui.phase('Finishing up', 'Your system is checking the new file');
+      ui.frac(null);
+      ui.work(true);
       await w.close();
       saved = true;
     }
