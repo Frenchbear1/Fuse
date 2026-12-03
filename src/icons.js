@@ -1,0 +1,21 @@
+const s = (d, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ${extra}>${d}</svg>`;
+export const I = {
+  plus: s('<path d="M12 5v14M5 12h14"/>'),
+  folder: s('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'),
+  sliders: s('<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>'),
+  sort: s('<path d="M7 4v16M3 8l4-4 4 4"/><path d="M17 20V4M13 16l4 4 4-4" opacity=".45"/>', 'class="dir"'),
+  rotL: s('<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/>'),
+  rotR: s('<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/>'),
+  x: s('<path d="M6 6l12 12M18 6 6 18"/>'),
+  trash: s('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'),
+  grip: s('<circle cx="9" cy="6" r="1.3"/><circle cx="15" cy="6" r="1.3"/><circle cx="9" cy="12" r="1.3"/><circle cx="15" cy="12" r="1.3"/><circle cx="9" cy="18" r="1.3"/><circle cx="15" cy="18" r="1.3"/>', 'fill="currentColor"'),
+  merge: s('<path d="M7 3v5a5 5 0 0 0 5 5 5 5 0 0 1 5 5v3"/><path d="M17 3v5a5 5 0 0 1-5 5"/><path d="m13 18 4 3 4-3"/>'),
+  up: s('<path d="M12 19V5M5 12l7-7 7 7"/><path d="M5 3h14"/>'),
+  down: s('<path d="M12 5v14M5 12l7 7 7-7"/><path d="M5 21h14"/>'),
+  eye: s('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
+  check: s('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 'stroke-width="3"'),
+  share: s('<path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>'),
+  download: s('<path d="M12 3v13M7 11l5 5 5-5"/><path d="M5 21h14"/>'),
+  open: s('<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'),
+  broom: s('<path d="M19 4 9.5 13.5M7 12l5 5-2.5 3.5H4.5L3 19l4-7z"/>'),
+};

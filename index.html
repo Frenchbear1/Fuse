@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <title>Fuse — merge anything into one PDF</title>
+  <meta name="description" content="Merge PDFs, images, Office files, text and anything else into one PDF. Runs entirely on your device." />
+  <meta name="theme-color" content="#EEF1F7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141830" media="(prefers-color-scheme: dark)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Fuse" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+</head>
+<body>
+  <div id="app"></div>
+  <input id="pick" type="file" multiple hidden />
+  <input id="pickDir" type="file" webkitdirectory multiple hidden />
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
