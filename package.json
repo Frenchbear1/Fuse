@@ -6,7 +6,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "tauri": "tauri"
+    "tauri": "tauri",
+    "build:pages": "vite build --outDir docs --emptyOutDir && touch docs/.nojekyll"
   },
   "keywords": [],
   "author": "",

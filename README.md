@@ -36,7 +36,7 @@ node test/run.mjs out.pdf a.pdf b.pdf   # engine test in Node
 
 ## Publish
 
-- **Web / PWA**: push to `main` with GitHub Pages set to "GitHub Actions" (Settings > Pages). `.github/workflows/pages.yml` builds and deploys. On iPhone: open the site in Safari > Share > Add to Home Screen.
+- **Web / PWA**: GitHub Pages serves the `docs/` folder on `main` (Settings > Pages > Deploy from a branch > main / docs). After changing code, run `npm run build:pages` and commit `docs/`. On iPhone: open the site in Safari > Share > Add to Home Screen.
 - **Windows app**: push a tag like `v1.0.0` (or run the "Windows app" workflow manually). It builds with Tauri and attaches a setup exe and `Fuse-portable.exe` to the GitHub Release.
 
 ## Layout

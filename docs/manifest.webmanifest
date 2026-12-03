@@ -1,0 +1,28 @@
+{
+  "name": "Fuse — merge anything into one PDF",
+  "short_name": "Fuse",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "background_color": "#EEF1F7",
+  "theme_color": "#EEF1F7",
+  "description": "Merge PDFs, images, Office files, text and anything else into one file, entirely on your device.",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "file_handlers": [
+    { "action": "./", "accept": {
+      "application/pdf": [".pdf"],
+      "image/*": [".jpg", ".jpeg", ".png", ".webp", ".gif", ".heic", ".bmp", ".tif", ".tiff"],
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document": [".docx"],
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [".xlsx"],
+      "application/vnd.openxmlformats-officedocument.presentationml.presentation": [".pptx"],
+      "text/plain": [".txt", ".md", ".csv"]
+    } }
+  ],
+  "launch_handler": { "client_mode": "focus-existing" }
+}
